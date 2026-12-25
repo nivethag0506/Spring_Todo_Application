@@ -2,6 +2,8 @@ package com.example.todo.Service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -57,6 +59,9 @@ public class TodoServiceImpl implements TodoService {
     public void deleteTodo(Long id) {
         TodoModel existingTodo = getTodoById(id); // Retrieve the existing todo item by its id
         todoRepository.delete(existingTodo); // Delete the todo item from the database
+    }
+    public Page<TodoModel> pagination(Pageable pageable) {
+        return todoRepository.findAll(pageable); // Retrieve a paginated list of todo items from the database
     }
                 
         
